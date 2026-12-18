@@ -138,6 +138,16 @@ result.items.to_json("quotes.json")
   </tr>
   <tr>
     <td width="200">
+      <a href="https://resolvr.com/?ref=scrapling" target="_blank" title="Captcha and Browser challenges, solved on real devices loading the page.">
+        <img src="https://raw.githubusercontent.com/D4Vinci/Scrapling/main/images/resolvr.jpg">
+      </a>
+    </td>
+    <td>
+    <a href="https://resolvr.com/?ref=scrapling" target="_blank">Resolvr</a>: جمع بيانات الويب بكميات كبيرة يعني مواجهة اختبارات CAPTCHA كثيرة. يحل Resolvr اختبارات reCAPTCHA وتحديات Cloudflare على أجهزة حقيقية من خلال API واحدة. الوصول المجاني إلى النسخة التجريبية متاح الآن.
+    </td>
+  </tr>
+  <tr>
+    <td width="200">
       <a href="https://usestring.ai/?utm_source=github-sponsor&utm_campaign=scrapling" target="_blank" title="Web access for everyone">
         <img src="https://raw.githubusercontent.com/D4Vinci/Scrapling/main/images/string.png" width="240" height="100">
       </a>
@@ -174,16 +184,6 @@ result.items.to_json("quotes.json")
     </td>
     <td>
     <a href="https://www.lundproxy.com?utm_source=github&utm_medium=sponsorship&utm_campaign=scrapling&utm_content=text" target="_blank">LundProxy</a>: توقّف عن الدفع لكل GB. نقل بيانات بلا حد عبر بروكسيات سكنية، وأكثر من 100 مليون عنوان IP في أكثر من 190 دولة. ادفع حسب سرعة الاتصال (bandwidth). اطلب تجربة مجانية للبروكسيات السكنية بسرعة 50 Mbps.
-    </td>
-  </tr>
-  <tr>
-    <td width="200">
-      <a href="https://resolvr.com/?ref=scrapling" target="_blank" title="Captcha and Browser challenges, solved on real devices loading the page.">
-        <img src="https://raw.githubusercontent.com/D4Vinci/Scrapling/main/images/resolvr.jpg">
-      </a>
-    </td>
-    <td>
-    <a href="https://resolvr.com/?ref=scrapling" target="_blank">Resolvr</a>: جمع بيانات الويب بكميات كبيرة يعني مواجهة اختبارات CAPTCHA كثيرة. يحل Resolvr اختبارات reCAPTCHA وتحديات Cloudflare على أجهزة حقيقية من خلال API واحدة. الوصول المجاني إلى النسخة التجريبية متاح الآن.
     </td>
   </tr>
   <tr>
@@ -387,7 +387,7 @@ quotes = page.css('.quote .text::text').getall()
 from scrapling.fetchers import StealthyFetcher, StealthySession
 
 with StealthySession(headless=True, solve_cloudflare=True) as session:  # أبقِ المتصفح مفتوحاً حتى تنتهي
-    page = session.fetch('https://nopecha.com/demo/cloudflare', google_search=False)
+    page = session.fetch('https://nopecha.com/demo/cloudflare', google_search=True)
     data = page.css('#padded_content a').getall()
 
 # أو استخدم نمط الطلب لمرة واحدة، يفتح المتصفح لهذا الطلب، ثم يغلقه بعد الانتهاء
@@ -399,7 +399,7 @@ data = page.css('#padded_content a').getall()
 from scrapling.fetchers import StealthyFetcher, StealthySession
 
 with StealthySession(headless=True, disable_resources=False, network_idle=True) as session:  # أبقِ المتصفح مفتوحاً حتى تنتهي
-    page = session.fetch('https://quotes.toscrape.com/', load_dom=False)
+    page = session.fetch('https://quotes.toscrape.com/', load_dom=True)
     data = page.xpath('//span[@class="text"]/text()').getall()  # محدد XPath إذا كنت تفضله
 
 # أو استخدم نمط الطلب لمرة واحدة، يفتح المتصفح لهذا الطلب، ثم يغلقه بعد الانتهاء
